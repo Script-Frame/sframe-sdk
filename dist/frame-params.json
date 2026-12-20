@@ -1,0 +1,101 @@
+{
+  "audio": {
+    "fields": {},
+    "variables": true
+  },
+  "comp": {
+    "fields": {},
+    "variables": true
+  },
+  "effect": {
+    "fields": {}
+  },
+  "filter": {
+    "fields": {
+      "intensity": {
+        "max": 1,
+        "min": 0.01,
+        "step": 0.01,
+        "type": "number"
+      }
+    }
+  },
+  "image": {
+    "fields": {},
+    "variables": true
+  },
+  "sticker": {
+    "fields": {},
+    "variables": true
+  },
+  "text": {
+    "fields": {
+      "alignment": {
+        "choices": [
+          "left",
+          "center",
+          "right"
+        ],
+        "type": "enum"
+      },
+      "box_width": {
+        "max": 16384,
+        "min": 0,
+        "type": "number"
+      },
+      "color": {
+        "type": "color"
+      },
+      "content": {
+        "type": "string"
+      },
+      "font_family": {
+        "choices": [
+          "sans",
+          "serif",
+          "mono"
+        ],
+        "type": "enum"
+      },
+      "font_size": {
+        "max": 8192,
+        "min": 0.05,
+        "type": "number"
+      },
+      "font_weight": {
+        "choices": [
+          "regular",
+          "semibold",
+          "bold"
+        ],
+        "type": "enum"
+      },
+      "italic": {
+        "type": "boolean"
+      },
+      "letter_spacing": {
+        "max": 40960,
+        "min": -4096,
+        "type": "number"
+      },
+      "line_height": {
+        "max": 6.2,
+        "min": 0.7,
+        "type": "number"
+      }
+    }
+  },
+  "transition": {
+    "fields": {
+      "durationTicks": {
+        "max": 9007199254740991,
+        "min": 1,
+        "type": "integer"
+      }
+    }
+  },
+  "video": {
+    "fields": {},
+    "variables": true
+  }
+}

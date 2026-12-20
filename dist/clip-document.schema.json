@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SFrame Clip API 1 validated document",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["api", "kind", "name", "duration_ticks", "width", "height", "required_features"],
+  "properties": {
+    "api": {"const": 1},
+    "kind": {"enum": ["comp", "text", "image", "audio", "video", "sticker", "filter", "effect", "transition"]},
+    "name": {"type": "string", "pattern": "\\S"},
+    "duration_ticks": {"type": ["integer", "null"], "minimum": 1, "maximum": 9007199254740991},
+    "width": {"$ref": "#/$defs/dimension"},
+    "height": {"$ref": "#/$defs/dimension"},
+    "required_features": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {"enum": ["dom", "svg", "canvas2d", "webgl", "webgl2", "webgpu", "video", "audio", "waapi"]}
+    }
+  },
+  "$defs": {"dimension": {"type": ["integer", "null"], "minimum": 1, "maximum": 4294967295}},
+  "allOf": [
+    {"if": {"properties": {"kind": {"const": "comp"}}}, "then": {"properties": {"width": {"type": "integer"}}}},
+    {"if": {"properties": {"width": {"type": "null"}}}, "then": {"properties": {"height": {"type": "null"}}}, "else": {"properties": {"height": {"type": "integer"}}}},
+    {"if": {"properties": {"duration_ticks": {"type": "null"}}}, "then": {"properties": {"kind": {"enum": ["audio", "video", "text"]}}}}
+  ]
+}
