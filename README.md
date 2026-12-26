@@ -1,6 +1,6 @@
 # SFrame SDK
 
-Development release for SFrame Clip API 1. This repository distributes the browser SDK, schema, type declarations and a three-file example. It does not contain the Desktop editor.
+Browser release for SFrame Clip API 1. This repository distributes the browser SDK, schema, type declarations and a three-file example. It does not contain the Desktop editor.
 
 ## Run the example
 
