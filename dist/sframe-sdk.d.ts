@@ -117,6 +117,23 @@ export type ObjectHit = GeometryHit & {
   label: string; kind: string; renderer: string
   parents: readonly { id: string; label: string }[]
 }
+// A frame draws in local coordinates. Its host owns placement, camera and timing.
+export interface DrawableFrame {
+  readonly anchors?: ReadonlyMap<string, Point>
+  readonly localTicks: number
+  draw(context: CanvasRenderingContext2D, images?: ReadonlyMap<string, ImageBitmap>, hits?: GeometryHit[]): void
+}
+
+export interface FrameSequence<F extends DrawableFrame = DrawableFrame> {
+  // Bounded sources declare both dimensions. Unbounded sources use local coordinates.
+  readonly width?: number
+  readonly height?: number
+  readonly ticksPerSecond?: number
+  readonly durationTicks: number
+  getFrame(localTicks: number): F
+  dispose(): void
+}
+
 export interface ObjectIndex {
   listGeometry?(): readonly GeometryHit[]
   drawThumbnail?(context: CanvasRenderingContext2D, nodeIds: ReadonlySet<string>): void
@@ -124,8 +141,13 @@ export interface ObjectIndex {
   dispose(): void
 }
 export interface Registration { unregister(): void }
+export type ObjectBounds = Readonly<{ x: number; y: number; width: number; height: number }>
+export type BoundedObject = Readonly<{
+  id: string; name: string; kind?: string; parentId?: string; selectable?: boolean
+  bounds: ObjectBounds | (() => ObjectBounds | null)
+}>
 export interface ObjectRegistry {
-  register(descriptor: ObjectDescriptor): Registration
+  register(descriptor: ObjectDescriptor | BoundedObject): Registration
   stage(index: ObjectIndex, renderer: string, signal: AbortSignal): void
 }
 export type PickResult =

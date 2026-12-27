@@ -5,7 +5,7 @@ Build HTML clips with frame-accurate playback and seeking.
 ## Bundle URL
 
 ```text
-https://cdn.jsdelivr.net/gh/Script-Frame/sframe-sdk@v1.0.0/dist/sframe-sdk.min.js
+https://cdn.jsdelivr.net/gh/Script-Frame/sframe-sdk@v1.0.1-dev.0/dist/sframe-sdk.min.js
 ```
 
 ## Usage
